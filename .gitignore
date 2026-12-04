@@ -4,7 +4,9 @@ __pycache__/
 *.bin
 *.pt
 .ipynb_checkpoints/
+.vscode/
 
 # Private notes
 docs/
 commands.md
+learnings-docs/
