@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>SLM — brag</title>
+<style>
+@font-face{font-family:Inter;src:url('inter-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:block}
+:root[data-theme=dark]{--bg:#0e1116;--bg2:#121821;--surface:#161b22;--line:#2b323c;--text:#e6edf3;--muted:#8b949e;--acc:#4CAF50;--acc2:#7ee08a;--val:#ff7b72;--str:#a5d6ff;--kw:#ff7b72;--fn:#d2a8ff;--chip:#1c232c;--glow:rgba(76,175,80,.16)}
+:root[data-theme=light]{--bg:#f6f5f1;--bg2:#eeede7;--surface:#ffffff;--line:#dcdad2;--text:#1b1f24;--muted:#59636e;--acc:#2e8b3a;--acc2:#2e8b3a;--val:#d1453b;--str:#0a3069;--kw:#cf222e;--fn:#8250df;--chip:#f0efe9;--glow:rgba(46,139,58,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:var(--text);font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:radial-gradient(1200px 700px at 78% 30%,var(--glow),transparent 70%),var(--bg)}
+.scene{position:absolute;inset:0;display:none}
+.mono{font-family:'DejaVu Sans Mono',monospace}
+.brand{position:absolute;left:80px;top:56px;display:flex;align-items:center;gap:14px;font-weight:700;font-size:28px;letter-spacing:.5px;z-index:5}
+.brand .dot{width:14px;height:14px;border-radius:4px;background:var(--acc)}
+.brand span{color:var(--muted);font-weight:500;font-size:22px;margin-left:8px}
+.kicker{font-size:24px;font-weight:600;letter-spacing:3px;color:var(--acc2);text-transform:uppercase}
+h1{font-size:96px;line-height:1.02;font-weight:800;letter-spacing:-2.5px}
+h2{font-size:72px;line-height:1.06;font-weight:780;letter-spacing:-1.8px}
+.sub{font-size:34px;line-height:1.35;color:var(--muted);font-weight:450}
+/* notebook cell */
+.cell{position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.18);overflow:hidden}
+.cell .bar{position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--acc)}
+.cell .code{padding:38px 44px 30px 100px;font-size:34px;line-height:1.6;position:relative;white-space:pre}
+.cell .count{position:absolute;left:24px;top:36px;font-size:22px;color:var(--muted)}
+.cell .out{border-top:1px solid var(--line);padding:32px 44px 40px 100px;font-size:38px;line-height:1.55;min-height:260px;white-space:pre-wrap;font-family:'DejaVu Sans Mono',monospace}
+.s{color:var(--str)}.k{color:var(--kw)}.f{color:var(--fn)}.m{color:var(--muted)}
+.caret{display:inline-block;width:14px;height:1.1em;background:var(--acc);vertical-align:-4px;margin-left:2px}
+.chip{display:inline-block;padding:14px 24px;border-radius:999px;background:var(--chip);border:1px solid var(--line);font-size:28px;font-weight:600;margin:0 12px 14px 0}
+.chip b{color:var(--acc2);font-weight:750}
+.box{position:absolute;border-radius:20px;border:2px solid var(--line);background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.box .t{font-size:34px;font-weight:750}.box .d{font-size:23px;color:var(--muted);margin-top:8px}
+.arrow{position:absolute;height:4px;background:var(--line);border-radius:2px}
+.arrow:after{content:'';position:absolute;right:-4px;top:-8px;border-left:16px solid var(--line);border-top:10px solid transparent;border-bottom:10px solid transparent}
+.big{font-size:200px;font-weight:820;letter-spacing:-6px;line-height:1;font-variant-numeric:tabular-nums}
+.story{position:absolute;font-size:26px;color:var(--muted);white-space:nowrap;font-style:italic}
+.panel{position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:22px}
+.readout{font-variant-numeric:tabular-nums;font-weight:800}
+.log{font-size:22px;line-height:1.7;color:var(--muted);white-space:pre}
+</style></head>
+<body><div id="root">
+  <div class="brand"><div class="dot"></div>SLM<span>small language model · from scratch</span></div>
+
+  <!-- 1 HOOK -->
+  <section class="scene" id="s1">
+    <div class="kicker" id="s1k" style="position:absolute;left:200px;top:220px">A GPT I built from scratch</div>
+    <div class="cell" id="s1cell" style="left:200px;top:285px;width:1520px">
+      <div class="bar"></div><div class="count mono">[44]</div>
+      <div class="code mono"><span>sentence = </span><span class="s" id="s1p"></span><br><span>y = model.<span class="f">generate</span>(context, <span class="s">300</span>)</span><br><span><span class="f">print</span>(enc.<span class="f">decode</span>(y.squeeze().tolist()))</span></div>
+      <div class="out" id="s1o"></div>
+    </div>
+  </section>
+
+  <!-- 2 REVEAL -->
+  <section class="scene" id="s2">
+    <div id="s2t" style="position:absolute;left:120px;top:190px">
+      <h1>SLM</h1>
+      <div class="sub" style="margin-top:18px;font-size:40px;color:var(--text)">A small language model, from scratch in PyTorch.</div>
+    </div>
+    <div class="box" id="b1" style="left:120px;top:470px;width:360px;height:250px"><div class="t">Tokens</div><div class="d">GPT-2 BPE · 50,257 vocab</div></div>
+    <div class="arrow" id="a1" style="left:500px;top:594px;width:90px"></div>
+    <div class="box" id="b2" style="left:610px;top:430px;width:700px;height:330px;border-color:var(--acc)">
+      <div class="t" style="font-size:40px"><span style="color:var(--acc2)">6 ×</span> Transformer block</div>
+      <div style="display:flex;gap:16px;margin-top:26px">
+        <div class="chip" style="margin:0">LayerNorm</div><div class="chip" style="margin:0">Causal attention</div><div class="chip" style="margin:0">MLP</div>
+      </div>
+      <div class="d" style="margin-top:18px">hand-written, residual connections</div>
+    </div>
+    <div class="arrow" id="a2" style="left:1330px;top:594px;width:90px"></div>
+    <div class="box" id="b3" style="left:1440px;top:470px;width:360px;height:250px"><div class="t">Next token</div><div class="d">one word-piece at a time</div></div>
+    <div id="s2c" style="position:absolute;left:120px;top:830px;width:1700px">
+      <span class="chip"><b>~30M</b>&nbsp;params</span><span class="chip"><b>6</b>&nbsp;layers</span><span class="chip"><b>6</b>&nbsp;heads</span><span class="chip"><b>384</b>-dim</span><span class="chip"><b>128</b>-token context</span>
+    </div>
+  </section>
+
+  <!-- 3 DATA -->
+  <section class="scene" id="s3">
+    <div id="s3bg" style="position:absolute;left:1150px;top:0;right:0;bottom:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%)"></div>
+    <div id="s3t" style="position:absolute;left:120px;top:210px"><div class="kicker">Step 1 · Data</div><h2 style="margin-top:20px">Feed it tiny stories.</h2></div>
+    <div id="s3n" style="position:absolute;left:112px;top:430px"><div class="big" id="s3num">0</div>
+      <div class="sub" style="margin-top:22px">training stories · TinyStories, written by GPT-4</div></div>
+    <div id="s3c" style="position:absolute;left:120px;top:790px"><span class="chip"><b>10K</b>&nbsp;validation</span><span class="chip"><b>10K</b>&nbsp;test</span><span class="chip">GPT-2 tokenizer → <b>train.bin</b></span></div>
+  </section>
+
+  <!-- 4 TRAIN -->
+  <section class="scene" id="s4">
+    <div id="s4t" style="position:absolute;left:120px;top:190px;width:640px"><div class="kicker">Step 2 · Train</div><h2 style="margin-top:20px">Watch the<br>loss fall.</h2></div>
+    <div id="s4r" style="position:absolute;left:120px;top:500px;width:640px">
+      <div class="m" style="font-size:26px;font-weight:600">validation loss</div>
+      <div class="readout" style="font-size:118px;line-height:1.05;margin-top:6px"><span id="s4v"></span></div>
+      <div class="m mono" style="font-size:26px;margin-top:10px">step <span id="s4s" style="color:var(--text)"></span> / <span id="s4m"></span></div>
+    </div>
+    <div id="s4f" style="position:absolute;left:120px;top:800px;width:640px">
+      <div class="sub" style="font-size:30px;color:var(--text);font-weight:600"><span id="s4time"></span></div>
+      <div style="margin-top:18px"><span class="chip">bf16</span><span class="chip">AdamW</span><span class="chip">warmup + cosine</span></div>
+    </div>
+    <div class="panel" id="s4p" style="left:830px;top:180px;width:980px;height:780px">
+      <svg id="chart" width="980" height="780" viewBox="0 0 980 780"></svg>
+    </div>
+  </section>
+
+  <!-- 5 PUNCHLINE -->
+  <section class="scene" id="s5">
+    <div class="cell" id="s5cell" style="left:200px;top:200px;width:1520px">
+      <div class="bar" style="background:var(--val)"></div><div class="count mono">[46]</div>
+      <div class="code mono"><span>sentence = </span><span class="s" id="s5p"></span><br><span>y = model.<span class="f">generate</span>(context, <span class="s">50</span>)</span></div>
+      <div class="out" id="s5o" style="min-height:150px"></div>
+    </div>
+    <div id="s5c" style="position:absolute;left:200px;top:700px;width:1520px">
+      <h2>Stories: learning. <span style="color:var(--val)">Math: not yet.</span></h2>
+    </div>
+  </section>
+
+  <!-- 6 OUTRO -->
+  <section class="scene" id="s6">
+    <div id="s6a" style="position:absolute;left:0;right:0;top:300px;text-align:center">
+      <h1 style="font-size:150px">SLM</h1>
+      <div class="sub" style="margin-top:20px;font-size:44px;color:var(--text)">A GPT from scratch on TinyStories.</div>
+    </div>
+    <div id="s6b" style="position:absolute;left:0;right:0;top:640px;text-align:center;font-size:32px;font-weight:600;color:var(--muted)"></div>
+    <div id="s6c" class="mono" style="position:absolute;left:0;right:0;top:760px;text-align:center;font-size:32px;color:var(--acc2)">github.com/ImUrvashi/SLM</div>
+  </section>
+</div>
+<script>
+const theme=new URLSearchParams(location.search).get('theme')||'dark';
+document.documentElement.dataset.theme=theme;
+const D={"loss": [["500", "10.7885", "10.7887"], ["1000", "10.3908", "10.3914"], ["1500", "10.0895", "10.0894"], ["2000", "9.8824", "9.8840"], ["2500", "9.7063", "9.7053"], ["3000", "9.4917", "9.4887"], ["3500", "9.2144", "9.2135"], ["4000", "8.9438", "8.9405"], ["4500", "8.7002", "8.6998"], ["5000", "8.4549", "8.4523"], ["5500", "8.2256", "8.2272"], ["6000", "7.9896", "7.9955"], ["6500", "7.7448", "7.7448"], ["7000", "7.5111", "7.5111"], ["7500", "7.2535", "7.2467"], ["8000", "6.9846", "6.9784"], ["8500", "6.7226", "6.7242"], ["9000", "6.4520", "6.4495"], ["9500", "6.2006", "6.2011"], ["10000", "5.9359", "5.9341"], ["10500", "5.6738", "5.6748"], ["11000", "5.4575", "5.4485"], ["11500", "5.2202", "5.2208"], ["12000", "5.0172", "5.0093"], ["12500", "4.8355", "4.8285"], ["13000", "4.6552", "4.6538"], ["13500", "4.5152", "4.5177"], ["14000", "4.3911", "4.3793"], ["14500", "4.2548", "4.2490"], ["15000", "4.1364", "4.1387"], ["15500", "4.0340", "4.0318"], ["16000", "3.9342", "3.9336"], ["16500", "3.8461", "3.8500"], ["17000", "3.7645", "3.7600"], ["17500", "3.6905", "3.6857"], ["18000", "3.6170", "3.6181"], ["18500", "3.5543", "3.5378"], ["19000", "3.4892", "3.4853"], ["19500", "3.4241", "3.4177"], ["20000", "3.3657", "3.3608"], ["20500", "3.3248", "3.3182"], ["21000", "3.2749", "3.2644"], ["21500", "3.2233", "3.2285"], ["22000", "3.1862", "3.1705"], ["22500", "3.1457", "3.1342"], ["23000", "3.1011", "3.0927"], ["23500", "3.0579", "3.0566"], ["24000", "3.0193", "3.0068"], ["24500", "2.9879", "2.9774"], ["25000", "2.9535", "2.9492"]], "time": "22m 9s", "gpu": "RTX A6000", "stories": 2712634, "p1": "Once upon a time there was a pumpkin.", "o1": "Once upon a time there was a pumpkin. B Kris was a kind lady who's room. She was so curious. She wasLet me drink with it and each baby!", "k1": 8, "p5": "2+2 is ?", "o5": "2+2 is ?, both a rainbow from the hill and Kreplace byhad him!", "k5": 3, "close": true, "source": "working copy"};const LOSS=D.loss;const S0=+LOSS[0][0],S1=+LOSS[LOSS.length-1][0];
+const fmt=n=>Math.round(n).toLocaleString("en-US");
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const prog=(t,s,d)=>cl((t-s)/d);
+const $=id=>document.getElementById(id);
+// enter: fade + lift; exit: fade + lift up
+function show(el,t,s,d=.35,dy=28){const p=eo(prog(t,s,d));el.style.opacity=p;el.style.transform=`translateY(${(1-p)*dy}px)`}
+const SC=[['s1',0,3],['s2',3,7],['s3',7,10.5],['s4',10.5,15.5],['s5',15.5,19.5],['s6',19.5,22]];
+const P1=JSON.stringify(D.p1);
+const O1=D.o1;
+const P5=JSON.stringify(D.p5);
+const O5=D.o5;
+function typed(str,t,s,e){const n=Math.round(str.length*prog(t,s,e-s));return str.slice(0,n)}
+function words(str,t,s,e,keep=0){const w=str.split(' ');const n=Math.round((w.length-keep)*prog(t,s,e-s));return w.slice(0,keep+n).join(' ')}
+const caret='<span class="caret"></span>';
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+// chart geometry
+const CX0=110,CX1=930,CY0=90,CY1=670,YMIN=Math.min(3,Math.floor(Math.min(...LOSS.map(r=>+r[2])))-0),YMAX=Math.max(11,Math.ceil(+LOSS[0][2]));
+const xs=s=>CX0+(s-S0)/(S1-S0)*(CX1-CX0), ys=v=>CY0+(YMAX-v)/(YMAX-YMIN)*(CY1-CY0);
+function buildChart(){let g='';
+ for(let v=YMIN;v<=YMAX;v+=2){g+=`<line x1="${CX0}" x2="${CX1}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--line)" stroke-width="1.5"/><text x="${CX0-22}" y="${ys(v)+9}" text-anchor="end" font-size="24" fill="var(--muted)" font-family="Inter">${v}</text>`}
+ for(const s of [S0,...Array.from({length:Math.ceil(S1/5000)},(_,i)=>(i+1)*5000).filter(v=>v<=S1)]) g+=`<text x="${xs(s)}" y="${CY1+44}" text-anchor="middle" font-size="22" fill="var(--muted)" font-family="Inter">${s>=1000?(s/1000)+'k':s}</text>`;
+ g+=`<text x="${CX0}" y="56" font-size="24" fill="var(--muted)" font-family="Inter" font-weight="600">loss  ·  logged every ${S0} steps</text>`;
+ g+=`<g font-family="Inter" font-size="24" font-weight="600"><rect x="630" y="38" width="26" height="6" rx="3" fill="var(--acc)"/><text x="666" y="49" fill="var(--muted)">train</text><rect x="760" y="38" width="26" height="6" rx="3" fill="var(--val)"/><text x="796" y="49" fill="var(--muted)">val</text></g>`;
+ g+=`<polyline id="lva" fill="none" stroke="var(--val)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><polyline id="ltr" fill="none" stroke="var(--acc)" stroke-width="3.5" stroke-dasharray="10 9" stroke-linecap="round" stroke-linejoin="round"/><circle id="dot" r="11" fill="var(--val)"/>`;
+ g+=`<g id="ann" font-family="Inter"><text id="annt" font-size="34" font-weight="800" fill="var(--text)"></text></g>`;
+ $('chart').innerHTML=g}
+buildChart();
+function chartAt(p){ // p in [0,1] over 40 points
+ const n=LOSS.length, f=p*(n-1), i=Math.floor(f), r=f-i; let a=[],b=[];
+ for(let k=0;k<=Math.min(i,n-1);k++){a.push([xs(+LOSS[k][0]),ys(+LOSS[k][1])]);b.push([xs(+LOSS[k][0]),ys(+LOSS[k][2])])}
+ let step=+LOSS[Math.min(i,n-1)][0], val=+LOSS[Math.min(i,n-1)][2];
+ if(i<n-1&&r>0){const L0=LOSS[i],L1=LOSS[i+1];const s=+L0[0]+(L1[0]-L0[0])*r;const tv=+L0[1]+(L1[1]-L0[1])*r;val=+L0[2]+(L1[2]-L0[2])*r;step=s;a.push([xs(s),ys(tv)]);b.push([xs(s),ys(val)])}
+ $('ltr').setAttribute('points',a.map(q=>q.join(',')).join(' '));$('lva').setAttribute('points',b.map(q=>q.join(',')).join(' '));
+ const last=b[b.length-1];$('dot').setAttribute('cx',last[0]);$('dot').setAttribute('cy',last[1]);
+ return {step,val}}
+// story texture for scene 3
+const STORIES=['Once upon a time, there was a little dog named Max.','Lily loved to play in the park with her red ball.','The sun was warm and the birds sang a happy song.','Tom found a shiny rock by the river.','“Can I help you?” asked the kind old owl.','They shared the cake and laughed all day.','The little cat was scared of the big storm.','Mom smiled and gave her a big hug.'];
+(function(){let h='';STORIES.forEach((s,i)=>{h+=`<div class="story" data-i="${i}" style="top:${150+i*108}px">${s}</div>`});$('s3bg').innerHTML=h})();
+
+window.render=function(t){
+ for(const [id,s,e] of SC){const el=$(id);const on=t>=s&&t<e;el.style.display=on?'block':'none';
+   if(on){const x=prog(t,e-.25,.25);el.style.opacity=1-x;el.style.transform=`translateY(${-x*24}px)`}}
+ // 1
+ if(t<3){ $('s1cell').style.opacity=1; show($('s1k'),t,.1,.4,16);
+   const p=typed(P1,t,.05,.85); $('s1p').innerHTML=esc(p)+(t<.9?caret:'');
+   const o=t<.95?'':words(O1,t,.95,2.35,D.k1); $('s1o').innerHTML=esc(o)+(t>=.95&&t<2.5?caret:'');}
+ // 2
+ if(t>=3&&t<7){show($('s2t'),t,3.0);show($('b1'),t,3.5);show($('a1'),t,3.75,.3,0);show($('b2'),t,4.0);show($('a2'),t,4.25,.3,0);show($('b3'),t,4.5);show($('s2c'),t,5.0)}
+ // 3
+ if(t>=7&&t<10.5){show($('s3t'),t,7.0);show($('s3n'),t,7.15);show($('s3c'),t,8.75);
+   $('s3num').textContent=Math.round(D.stories*eo(prog(t,7.25,1.6))).toLocaleString('en-US');
+   document.querySelectorAll('.story').forEach(el=>{const i=+el.dataset.i;const sp=40+i%3*18;const x=1960-((t-7)*sp*3+i*230)%1400; el.style.left=(x-700)+'px';el.style.opacity=.32*eo(prog(t,7.1+i*.08,.5))})}
+ // 4
+ if(t>=10.5&&t<15.5){show($('s4t'),t,10.5);show($('s4p'),t,10.6,.35,0);show($('s4r'),t,10.8);show($('s4f'),t,12.0);
+   const p=prog(t,10.9,2.6); const {step,val}=chartAt(p*p*(3-2*p));
+   $('s4v').textContent=val.toFixed(2); $('s4s').textContent=step>=S1?fmt(S1):fmt(Math.round(step/100)*100); $('s4m').textContent=fmt(S1); $('s4time').textContent=D.time+' on one '+D.gpu;
+   const a=eo(prog(t,13.5,.4));const at=$('annt');at.setAttribute('x',CX1);at.setAttribute('y',150);at.setAttribute('text-anchor','end');at.textContent='val '+(+LOSS[0][2]).toFixed(2)+' → '+(+LOSS[LOSS.length-1][2]).toFixed(2)+(D.close?' · train ≈ val':'');at.setAttribute('opacity',a)}
+ // 5
+ if(t>=15.5&&t<19.5){show($('s5cell'),t,15.5,.3,20);
+   $('s5p').innerHTML=esc(typed(P5,t,15.65,16.05))+(t<16.1?caret:'');
+   const o=t<16.15?'':words(O5,t,16.15,16.95,D.k5); $('s5o').innerHTML=esc(o)+(t>=16.15&&t<17.2?caret:'');
+   show($('s5c'),t,16.75)}
+ // 6
+ if(t>=19.5){show($('s6a'),t,19.5);
+   const steps=['Data','Tokens','Model','Training','Text'];let h='';steps.forEach((s,i)=>{const a=eo(prog(t,19.9+i*.1,.3));h+=`<span style="opacity:${a}">${i?' <span style="color:var(--acc2)">→</span> ':''}${s}</span>`});$('s6b').innerHTML=h;
+   show($('s6c'),t,20.4,.35,12)}
+};
+window.render(0);
+</script></body></html>
