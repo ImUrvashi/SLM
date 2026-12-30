@@ -17,9 +17,3 @@ It has picked up the shape of a story, but not arithmetic: prompted with "2+2 is
 The notebook also includes the training and validation loss curve, along with more generated samples.
 
 The full pipeline (data, tokenization, model, training and text generation) is in [the notebook](notebooks/slm-with-tinystories-gpt4-clean_causal-attention.ipynb).
-
-### Launch video
-
-A 22-second walkthrough of the project, in [dark](brag-output/brag-dark.mp4) and [light](brag-output/brag-light.mp4) themes, made with [Brag](https://github.com/latent-spaces/brag). Every number and sample in it comes from the notebook's outputs. After a new training run, save the notebook and run `.venv/bin/python brag-output/work/build.py` to re-render both videos from the new results (needs Google Chrome and ffmpeg).
-
-[![SLM launch video](brag-output/brag-dark.jpg)](brag-output/brag-dark.mp4)
